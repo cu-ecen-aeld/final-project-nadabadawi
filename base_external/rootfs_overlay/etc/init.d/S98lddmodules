@@ -6,74 +6,30 @@ KMOD_DIR="/lib/modules/$(uname -r)/extra"
 
 case "$1" in
     start)
-        echo "Starting LDD modules..." > /dev/kmsg
+        echo "Starting iot_buffer module..." > /dev/kmsg
 
-        # Ensure module dependency files exist (helps modprobe)
+        # Generate module dependency database
         if command -v depmod >/dev/null 2>&1; then
             depmod -a
         fi
 
-        # 1) scull (loads module + creates /dev nodes)
-        # if [ -x /usr/bin/scull_load ]; then
-        #     cd "$KMOD_DIR" && /usr/bin/scull_load scull
-        # else
-        #     echo "ERROR: /usr/bin/scull_load not found" > /dev/kmsg
-        # fi
-
-        # 2) faulty (from misc-modules)
-        # if [ -x /usr/bin/module_load ]; then
-        #     cd "$KMOD_DIR" && /usr/bin/module_load faulty
-        # else
-        #     echo "ERROR: /usr/bin/module_load not found" > /dev/kmsg
-        # fi
-
-        # 3) hello via modprobe
-        # if command -v modprobe >/dev/null 2>&1; then
-        #     modprobe hello || echo "WARNING: modprobe hello failed" > /dev/kmsg
-        # else
-        #     echo "ERROR: modprobe not available (enable kmod in Buildroot)" > /dev/kmsg
-        # fi
-
-        if [ -x /usr/bin/aesdchar_load ]; then
-            echo "Loading aesdchar..." > /dev/kmsg
-            cd "$KMOD_DIR" && /usr/bin/aesdchar_load aesdchar
+        # Load module
+        if command -v modprobe >/dev/null 2>&1; then
+            modprobe iot_buffer && \
+                echo "iot_buffer loaded successfully" > /dev/kmsg || \
+                echo "ERROR: modprobe iot_buffer failed" > /dev/kmsg
         else
-            echo "ERROR: /usr/bin/aesdchar_load not found" > /dev/kmsg
+            echo "ERROR: modprobe not available (enable kmod)" > /dev/kmsg
         fi
-        ;;
+    ;;
 
     stop)
-        echo "Stopping LDD modules..."
+        echo "Stopping iot_buffer module..." > /dev/kmsg
 
-        # Unload in reverse order
-
-        # hello
-        # if command -v rmmod >/dev/null 2>&1; then
-        #     rmmod hello 2>/dev/null || true
-        # fi
-
-        # # faulty
-        # if [ -x /usr/bin/module_unload ]; then
-        #     /usr/bin/module_unload faulty
-        # else
-        #     echo "WARNING: /usr/bin/module_unload not found" > /dev/kmsg
-        # fi
-
-        # scull (removes /dev nodes + unloads module)
-        # if [ -x /usr/bin/scull_unload ]; then
-        #     /usr/bin/scull_unload scull
-        # else
-        #     echo "WARNING: /usr/bin/scull_unload not found" > /dev/kmsg
-        # fi
-
-        if [ -x /usr/bin/aesdchar_unload ]; then
-            echo "Unloading aesdchar..." > /dev/kmsg
-            /usr/bin/aesdchar_unload aesdchar
-        else
-            echo "WARNING: /usr/bin/aesdchar_unload not found" > /dev/kmsg
+        if command -v rmmod >/dev/null 2>&1; then
+            rmmod iot_buffer 2>/dev/null || true
         fi
-        ;;
-
+    ;;
     restart)
         $0 stop
         $0 start
