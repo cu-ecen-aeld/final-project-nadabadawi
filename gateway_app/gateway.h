@@ -1,0 +1,49 @@
+#pragma once
+
+#include "driver_interface.h"
+#include "mqtt_client.h"
+#include "config.h"
+#include "db_buffer.h"
+
+#include <thread>
+#include <atomic>
+#include <queue>
+#include <mutex>
+#include <condition_variable>
+
+class Gateway
+{
+public:
+    Gateway(const Config& cfg);
+    ~Gateway();
+
+    void start();
+    void stop();
+
+private:
+    void writerLoop();
+    void readerLoop();
+    void metricsLoop();
+
+    DBBuffer db;
+
+    DriverInterface driver;
+    MQTTClient mqtt;
+
+    Config config;   // <-- ADD THIS LINE
+
+    std::atomic<bool> running;
+
+    std::thread writerThread;
+    std::thread readerThread;
+    std::thread metricsThread;
+
+    std::queue<std::string> messageQueue;
+    std::mutex queueMutex;
+    std::condition_variable queueCV;
+
+    std::atomic<int> mqttMessages{0};
+    std::atomic<int> driverWrites{0};
+    std::atomic<int> bufferedMessages{0};
+    std::atomic<int> replayedMessages{0};
+};
