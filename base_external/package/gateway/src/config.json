@@ -1,0 +1,6 @@
+{
+  "mqtt_host": "localhost",
+  "mqtt_port": 1883,
+  "subscribe_topic": "iot/input",
+  "device_path": "/dev/iot_buffer"
+}

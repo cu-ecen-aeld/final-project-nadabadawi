@@ -1,0 +1,8 @@
+config BR2_PACKAGE_GATEWAY
+    bool "Gateway IoT application"
+    depends on BR2_PACKAGE_LIBCURL
+    depends on BR2_PACKAGE_SQLITE
+    depends on BR2_PACKAGE_MOSQUITTO
+    depends on BR2_PACKAGE_JSON_FOR_MODERN_CPP
+    help
+        Edge IoT Gateway with MQTT buffering and HTTPS upload.

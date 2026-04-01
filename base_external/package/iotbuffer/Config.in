@@ -1,7 +1,4 @@
-
 config BR2_PACKAGE_IOTBUFFER
-	bool "iotbuffer"
-	depends on BR2_LINUX_KERNEL
-	help
-	  Linux IOT Buffer Driver.
-	  Builds and installs iot buffer kernel module.
+    bool "iotbuffer"
+    help
+        Kernel module for IoT buffer driver

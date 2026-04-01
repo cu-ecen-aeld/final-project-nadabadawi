@@ -6,7 +6,7 @@ KMOD_DIR="/lib/modules/$(uname -r)/extra"
 
 case "$1" in
     start)
-        echo "Starting iot_buffer module..." > /dev/kmsg
+        echo "Starting iotbuffer module..." > /dev/kmsg
 
         # Generate module dependency database
         if command -v depmod >/dev/null 2>&1; then
@@ -15,19 +15,19 @@ case "$1" in
 
         # Load module
         if command -v modprobe >/dev/null 2>&1; then
-            modprobe iot_buffer && \
-                echo "iot_buffer loaded successfully" > /dev/kmsg || \
-                echo "ERROR: modprobe iot_buffer failed" > /dev/kmsg
+            modprobe iotbuffer && \
+                echo "iotbuffer loaded successfully" > /dev/kmsg || \
+                echo "ERROR: modprobe iotbuffer failed" > /dev/kmsg
         else
             echo "ERROR: modprobe not available (enable kmod)" > /dev/kmsg
         fi
     ;;
 
     stop)
-        echo "Stopping iot_buffer module..." > /dev/kmsg
+        echo "Stopping iotbuffer module..." > /dev/kmsg
 
         if command -v rmmod >/dev/null 2>&1; then
-            rmmod iot_buffer 2>/dev/null || true
+            rmmod iotbuffer 2>/dev/null || true
         fi
     ;;
     restart)
